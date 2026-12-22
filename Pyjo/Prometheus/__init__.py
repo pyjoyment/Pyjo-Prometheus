@@ -73,7 +73,8 @@ the label ``pyjo_server_worker`` of a gauge.
 See also
 --------
 
-:mod:`Pyjoyment.Plugin.Prometheus`, :mod:`Pyjo.Metrics`, https://pyjoyment.dev,
+:mod:`Pyjoyment.Plugin.Prometheus`, :mod:`Pyjo.Prometheus.Formatter`,
+:mod:`Pyjo.Metrics`, https://pyjoyment.dev,
 https://prometheus.io.
 
 Classes

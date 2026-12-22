@@ -44,7 +44,7 @@ docs = { requires-python = ">=3.14" }
 # Only the modules: the packages Pyjo, Pyjoyment and Pyjoyment.Plugin are those of Pyjoyment, whose namespaces
 # extend_path keeps open
 [tool.hatch.build.targets.wheel]
-only-include = ["Pyjo/Prometheus.py", "Pyjoyment/Plugin/Prometheus.py"]
+only-include = ["Pyjo/Prometheus", "Pyjoyment/Plugin/Prometheus.py"]
 
 # The files of the distribution, as in Pyjoyment, and not the files of the tools, as .trunk
 [tool.hatch.build.targets.sdist]
@@ -98,4 +98,4 @@ lines-after-imports = 2
 venvPath = "."
 venv = ".venv"
 typeCheckingMode = "off"
-strict = ["Pyjo/Prometheus.py", "Pyjoyment/Plugin/Prometheus.py"]
+strict = ["Pyjo/Prometheus", "Pyjoyment/Plugin/Prometheus.py"]
