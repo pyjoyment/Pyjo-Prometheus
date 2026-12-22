@@ -1,0 +1,2 @@
+.. automodule:: Pyjo.Prometheus
+    :members:
