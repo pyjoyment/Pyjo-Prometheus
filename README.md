@@ -130,6 +130,15 @@ shop_orders_total{otel_scope_name="shop",status="paid"} 1
 ...
 ```
 
+`examples/monitoring.py` runs a test script of `Pyjo.Test`,
+`examples/scenario.py`, against the shop every minute, with its results as
+metrics. Without a service, the formatter of `pyjo-prove` writes them to a file
+for the `textfile` collector of node_exporter:
+
+```sh
+pyjo-prove --formatter Pyjo.Prometheus.Formatter=/var/lib/node_exporter/shop.prom examples/scenario.py
+```
+
 ## Documentation
 
 The API of the modules, the options and the examples, with the configuration

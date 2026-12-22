@@ -45,7 +45,8 @@ jobs:
       - name: Check wheel contents
         run: |-
           python -m zipfile -l dist/*.whl | tee wheel.txt
-          grep -q 'Pyjo/Prometheus.py' wheel.txt
+          grep -q 'Pyjo/Prometheus/__init__.py' wheel.txt
+          grep -q 'Pyjo/Prometheus/Formatter.py' wheel.txt
           grep -q 'Pyjoyment/Plugin/Prometheus.py' wheel.txt
           if grep -E '(Pyjo|Pyjoyment|Pyjoyment/Plugin)/__init__\.py' wheel.txt; then exit 1; fi
 

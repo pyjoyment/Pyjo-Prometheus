@@ -58,7 +58,7 @@ one.
 
 In scope is everything this repository builds and ships:
 
-- the modules `Pyjo.Prometheus` and `Pyjoyment.Plugin.Prometheus`: the escaping
+- the modules of `Pyjo.Prometheus` and `Pyjoyment.Plugin.Prometheus`: the escaping
   of the values of the labels, which may come from a request, and the listen
   sockets that the route of the metrics answers on,
 - the examples, whose code readers copy into their applications,

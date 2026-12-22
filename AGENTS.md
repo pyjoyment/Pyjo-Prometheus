@@ -41,6 +41,14 @@ Pyjoyment-Plugin-JinjaRenderer.
   probes of `Pyjoyment.Plugin.Health`: the metrics tell the routes of the
   application, so they leave its port as soon as the server has one of
   management.
+- `Pyjo.Prometheus.Formatter` is the function `format` that `--formatter` of
+  `Pyjo.Prove` calls, which records the results to metrics of their own with
+  `record` of `Pyjo.Prove`, so that the names are those of an application that
+  runs a test script. The `textfile` collector of node_exporter puts the files
+  of a directory together, and fails on a series that is there twice, so the
+  file has no `target_info` nor the labels of the meter. `python -m Pyjo.Prove`
+  is the module `__main__`, and the formatter imports it again, so it does not
+  check the class of the results.
 - The plugin takes `Pyjo.Prometheus` from `importlib.import_module` as `Any`,
   as pyright takes the regular package `Pyjo` of Pyjoyment, which hides the
   module of the checkout.
@@ -130,10 +138,11 @@ mise exec -- uv run --group docs --with-editable ../Pyjoyment sphinx-build -W --
 `t/Prometheus.py` tests the text format, line by line, and
 `t/Prometheus_client.py` reads it with the parser of `prometheus-client`, of
 the group `test`, which uv installs by default, without which it is skipped.
-`t/Prometheus_lite_app.py` tests the plugin: the scrape, its options, the port
+`t/Prometheus_Formatter.py` tests the formatter, also with the harness, and
+`t/Prometheus_lite_app.py` the plugin: the scrape, its options, the port
 of management and the workers of `Pyjo.Server.Prefork`. `t/docs` runs the
 examples of the docstrings, as the one of Pyjoyment does, and `t/examples.py`
-the example. `promtool` checks the names and the format as Prometheus does:
+the examples. `promtool` checks the names and the format as Prometheus does:
 
 ```sh
 curl -s http://127.0.0.1:9090/metrics | docker run --rm -i --entrypoint promtool prom/prometheus check metrics

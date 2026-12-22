@@ -12,3 +12,4 @@
     :caption: API
 
     api/Pyjo_Prometheus
+    api/Pyjo_Prometheus_Formatter
