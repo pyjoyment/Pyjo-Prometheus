@@ -6,8 +6,8 @@ An application with metrics of its own
 
 ``examples/shop.py`` is an application of :mod:`Pyjoyment.Lite` with a counter
 of its orders, a histogram of the durations of their payments and a gauge of
-its queue, next to the metrics of Pyjoyment, with the metrics on a port of
-management. ::
+its queue, next to the metrics of Pyjoyment, of the process and of Python, with
+the metrics on a port of management. ::
 
     python examples/shop.py prefork -l http://*:8080 -l 'http://*:9090?management=1'
 
@@ -95,6 +95,24 @@ durations: ::
     sum by (http_route) (rate(http_server_request_duration_seconds_count[5m]))
 
     histogram_quantile(0.95, sum by (le, http_route) (rate(http_server_request_duration_seconds_bucket[5m])))
+
+The connections of the server as a part of their limit, and the CPU time in a
+second, of :mod:`Pyjo.Metrics.Runtime`: ::
+
+    pyjo_server_connection_count / pyjo_server_connection_max
+
+    sum by (instance) (rate(process_cpu_time_seconds_total[5m]))
+
+An alert for a server that does not answer the scrape, and for one that starts
+again and again, which ``up`` does not show:
+
+.. code-block:: yaml
+
+    - alert: ShopDown
+      expr: up{job="shop"} == 0
+      for: 3m
+    - alert: ShopRestarts
+      expr: resets(process_uptime_seconds{job="shop"}[15m]) > 2
 
 An alert for a scenario that fails, and for one that is not run anymore, as a
 gauge keeps its last value:

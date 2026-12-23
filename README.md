@@ -21,7 +21,8 @@
 `Pyjoyment.Plugin.Prometheus` answers the scrapes of Prometheus with the
 metrics of an application and of Pyjoyment itself: the durations of its
 requests by route, the requests in progress, the requests of its user agent,
-the delay of the event loop and the workers of its server.
+the delay of the event loop, the connections and the workers of its server, and,
+when the application adds them, those of the process and of Python.
 `Pyjo.Prometheus` renders them in the text format, also without an application.
 
 ## Installation
@@ -68,6 +69,15 @@ plugin are `path`, `route`, `management`, `metrics`, `namespace`, `subsystem`,
 `scope_info` and `target_info`, and `OTEL_SERVICE_NAME` names the service in
 `target_info`.
 
+The metrics of the process and of Python, as the CPU time, the memory, the
+garbage collector and the uptime, are added with one line:
+
+```python
+import Pyjo.Metrics.Runtime
+
+Pyjo.Metrics.Runtime.new(app.metrics)
+```
+
 ## Examples
 
 `examples/shop.py` is an application of `Pyjoyment.Lite` with metrics of its
@@ -75,12 +85,16 @@ own:
 
 ```python
 import Pyjo.Metrics
+import Pyjo.Metrics.Runtime
 
 from Pyjoyment.Lite import *
 
 
 # The metrics of the application and of Pyjoyment, on /metrics
 plugin('Prometheus')
+
+# The metrics of the process and of Python, as its CPU time, its memory and its garbage collector
+Pyjo.Metrics.Runtime.new(app.metrics)
 
 # The instruments of the application, created once
 meter = app.metrics.meter('shop')
