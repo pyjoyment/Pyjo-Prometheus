@@ -34,6 +34,13 @@ service in ``target_info``. ::
     orders = app.metrics.meter('shop').create_counter('shop.orders', unit='{order}')
     orders.add(1, {'status': 'paid'})
 
+The metrics of the process and of Python, as the ``process_`` and ``go_`` ones
+of a program in Go, are those of :mod:`Pyjo.Metrics.Runtime`, which the
+application adds. ::
+
+    # process_cpu_time_seconds_total{cpu_mode="user",otel_scope_name="Pyjo.Metrics.Runtime"} 0.25
+    Pyjo.Metrics.Runtime.new(app.metrics)
+
 The scrape is apart from the traffic of the application on a port of
 management of the server, which an Ingress does not route to, and which the
 metrics answer on alone when the server has one. Without one, they answer on
@@ -130,8 +137,8 @@ The metric ``target_info`` of the resource, defaults to a true value.
 See also
 --------
 
-:mod:`Pyjo.Prometheus`, :mod:`Pyjo.Metrics`, :mod:`Pyjoyment.Plugin.Health`,
-https://pyjoyment.dev.
+:mod:`Pyjo.Prometheus`, :mod:`Pyjo.Metrics`, :mod:`Pyjo.Metrics.Runtime`,
+:mod:`Pyjoyment.Plugin.Health`, https://pyjoyment.dev.
 
 Classes
 -------

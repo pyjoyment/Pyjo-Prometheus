@@ -25,6 +25,9 @@ with subtest('shop.py'):
         .content_like(r'(?m)^shop_payment_duration_seconds_bucket\{otel_scope_name="shop",le="0\.1"\} 2$')
         .content_like(r'(?m)^shop_queue_size\{otel_scope_name="shop"\} 1$')
         .content_like(r'(?m)^http_server_request_duration_seconds_count\{.*http_route="/orders".*\} 2$')
+        .content_like(r'(?m)^process_cpu_time_seconds_total\{cpu_mode="user",.*\} [\d.e-]+$')
+        .content_like(r'(?m)^process_uptime_seconds\{.*\} [\d.e-]+$')
+        .content_like(r'(?m)^python_info\{.*\} 1$')
     )
 
 # The service with its scenario against the shop, both in the event loop of the test, which the process of the scenario

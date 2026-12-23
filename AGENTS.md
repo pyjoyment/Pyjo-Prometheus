@@ -54,6 +54,9 @@ Pyjoyment-Plugin-JinjaRenderer.
   module of the checkout.
 - The buckets of a histogram are those of its instrument, so the plugin has no
   option for them.
+- The metrics of the process and of Python are those of `Pyjo.Metrics.Runtime`,
+  which the application adds to its metrics, and not an option of the plugin,
+  as every exporter of the same metrics gets them.
 
 ## Development
 
