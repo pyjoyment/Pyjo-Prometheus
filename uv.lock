@@ -381,8 +381,8 @@ test = [{ name = "prometheus-client", specifier = ">=0.27.0" }]
 
 [[package]]
 name = "pyjoyment"
-version = "0.7.0.dev1"
-source = { git = "https://github.com/pyjoyment/Pyjoyment?branch=main#b1f6791aaf47a22bd055ef729df54a36bc205880" }
+version = "0.7.1.dev1"
+source = { git = "https://github.com/pyjoyment/Pyjoyment?branch=main#dfec03fed5756edd2994b41cc24c5c5277dfee11" }
 
 [[package]]
 name = "requests"
